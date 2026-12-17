@@ -2,7 +2,7 @@
 
 Give your AI assistant a live catalogue of open-source AI.
 
-`olud.ai` tracks 12,000+ open-source AI projects and 400+ AI models with their
+`olud.ai` tracks 12,290 open-source AI projects and 424 AI models with their
 prices. This MCP server puts that catalogue inside Claude, ChatGPT, Cursor,
 VS Code and any other MCP client, so the assistant can answer from measured
 data instead of from memory.
@@ -30,7 +30,7 @@ on olud.ai to cite.
 
 | Tool | What it does |
 |---|---|
-| `search_open_source_ai` | Search 12,000+ open-source AI projects by name, topic or what they do (e |
+| `search_open_source_ai` | Search 12,290 open-source AI projects by name, topic or what they do ("OCR", "text to speech", "vector database", "local LLM runner"). Returns stars, licence, language, a health score and the project page on olud.ai |
 | `get_project` | Full record for a single project: stars, forks, language, licence, topics, health score with its breakdown, stars gained over the last day and week, and recent releases |
 | `find_alternatives` | Given a commercial product (Midjourney, GitHub Copilot, Notion, Zapier, ChatGPT…), return the open-source alternatives we track, with their licence and repository |
 | `list_models` | Catalogue of AI models with context window, price per million tokens (input and output), provider, modality and tool-calling support |
@@ -49,15 +49,17 @@ Full reference with every parameter: [docs/tools.md](docs/tools.md).
 
 ## Limits
 
-Usable without an account. A free key raises both limits.
+Usable without an account. Anonymous calls share one daily allowance per IP
+address; a free key gives you an allowance counted for you alone and doubles
+the results per call.
 
 | Plan | Calls per day | Results per call |
 |---|---|---|
-| No key (anonymous) | 25 | 5 |
+| No key (anonymous) | 500, shared per IP | 5 |
 | Free key | 200 | 10 |
 | Dev | 2,000 | 25 |
 | Pro | 20,000 | 50 |
-| Business | 200,000 | 100 |
+| Org | 200,000 | 100 |
 
 Only real tool calls count. `initialize`, `ping` and `tools/list` are free and
 are never counted against the quota — restarting your editor costs nothing.

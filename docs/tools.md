@@ -14,7 +14,7 @@ This call is free: it is not counted against any quota.
 
 ## `search_open_source_ai`
 
-Search 12,000+ open-source AI projects by name, topic or what they do (e.g. "OCR", "text to speech", "vector database", "local LLM runner"). Returns stars, licence, language, a health score and the project page on olud.ai.
+Search 12,290 open-source AI projects by name, topic or what they do (e.g. "OCR", "text to speech", "vector database", "local LLM runner"). Returns stars, licence, language, a health score and the project page on olud.ai.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
