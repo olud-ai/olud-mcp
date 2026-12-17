@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.olud/olud",
   "title": "olud.ai",
-  "description": "Search 12,000+ open-source AI projects, model prices and open-source alternatives.",
-  "version": "1.1.0",
+  "description": "Search 12,290 open-source AI projects, model prices and open-source alternatives.",
+  "version": "1.1.1",
   "websiteUrl": "https://olud.ai",
   "repository": {
     "url": "https://github.com/olud-ai/olud-mcp",

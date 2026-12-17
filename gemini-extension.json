@@ -1,0 +1,10 @@
+{
+  "name": "olud",
+  "version": "1.1.1",
+  "description": "Catalogue of 12,290 open-source AI projects, model prices and open-source alternatives, from olud.ai.",
+  "mcpServers": {
+    "olud": {
+      "httpUrl": "https://olud.ai/mcp.php"
+    }
+  }
+}
