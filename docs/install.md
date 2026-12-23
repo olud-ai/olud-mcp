@@ -1,19 +1,22 @@
 # Install
 
-The server is remote. There is nothing to download, nothing to run locally,
-and no API key needed to start.
+The server is remote: nothing to download, nothing to run locally, and no
+account needed to start.
 
 Endpoint: `https://olud.ai/mcp.php` (Streamable HTTP, POST, JSON-RPC 2.0)
 
 ## Claude Code
 
 ```bash
-claude mcp add --transport http olud https://olud.ai/mcp.php
+claude mcp add --transport http --scope user olud https://olud.ai/mcp.php
 ```
 
-## Claude Desktop
+`--scope user` makes it available in all your projects.
 
-Settings -> Connectors -> Add custom connector, then paste the endpoint URL.
+## Claude (web and desktop)
+
+Open the connectors settings, choose **Add custom connector**, and paste the
+endpoint.
 
 ## Cursor
 
@@ -23,6 +26,7 @@ Settings -> Connectors -> Add custom connector, then paste the endpoint URL.
 {
   "mcpServers": {
     "olud": {
+      "type": "http",
       "url": "https://olud.ai/mcp.php"
     }
   }
@@ -44,37 +48,67 @@ Settings -> Connectors -> Add custom connector, then paste the endpoint URL.
 }
 ```
 
-## Windsurf, Zed and other clients
+## Windsurf
 
-Most clients accept the same shape: a server name, the type `http` (or
-`streamable-http`), and the URL. Check your client's own documentation for the
-exact file, then use:
+In the MCP config file. Windsurf wants `serverUrl`, not `url`:
 
 ```json
 {
-  "olud": {
-    "type": "streamable-http",
-    "url": "https://olud.ai/mcp.php"
+  "mcpServers": {
+    "olud": {
+      "serverUrl": "https://olud.ai/mcp.php"
+    }
   }
 }
 ```
 
-## With an API key
+## Zed
 
-A free key raises the limits. Send it as a header:
+In the settings file. Zed calls the object `context_servers`:
+
+```json
+{
+  "context_servers": {
+    "olud": {
+      "url": "https://olud.ai/mcp.php"
+    }
+  }
+}
+```
+
+## Cline
+
+In `cline_mcp_settings.json`. The `type` is required, in camel case:
+
+```json
+{
+  "mcpServers": {
+    "olud": {
+      "type": "streamableHttp",
+      "url": "https://olud.ai/mcp.php"
+    }
+  }
+}
+```
+
+More clients: <https://olud.ai/docs.html>
+
+## Signing in, or using a key
+
+Both are optional. If your client supports OAuth sign-in, connect with your
+olud.ai account. Otherwise, send an API key as a header:
 
 ```
 X-Api-Key: your-key
 ```
 
-Clients that support custom headers can set it in their server configuration.
-Get a key at <https://olud.ai/account.html>.
+Keys are at <https://olud.ai/account.html>. What each one allows:
+[limits.md](limits.md).
 
 ## Checking that it works
 
-Ask your assistant something only this catalogue can answer, for example:
+Ask your assistant:
 
-> Which open-source alternatives to Zapier do you find, and what licence is each under?
+> Using olud, what can replace Zapier, and what licence is each one under?
 
-If the assistant answers with project names, licences and olud.ai links, the
-connection is live.
+If it answers with project names, licences and olud.ai links, you are connected.

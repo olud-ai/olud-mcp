@@ -17,7 +17,7 @@ curl -s -X POST https://olud.ai/mcp.php \
     "id": 1,
     "method": "initialize",
     "params": {
-      "protocolVersion": "2025-06-18",
+      "protocolVersion": "2025-11-25",
       "capabilities": {},
       "clientInfo": {"name": "my-client", "version": "1.0"}
     }
@@ -63,6 +63,6 @@ With a key:
 An authorised tool call returns:
 
 ```
-X-RateLimit-Limit: 25
-X-RateLimit-Remaining: 24
+X-RateLimit-Limit: 500
+X-RateLimit-Remaining: 499
 ```

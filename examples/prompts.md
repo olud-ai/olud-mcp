@@ -1,55 +1,57 @@
 # Example questions
 
-Each of these routes to one tool. They are written the way a person actually
-asks, not the way an API is called.
+Written the way a person asks, not the way an API is called.
 
-## Finding a tool for a job — `search_open_source_ai`
+## Choosing a model: `list_models`, `compare_models`, `model_benchmarks`, `price_history`
 
-> I need to run OCR on scanned invoices, locally. What open-source options are there?
+> Which is the most capable model with a 200k context window for under $1 per
+> million output tokens?
 
-> What are people using for local LLM inference on a laptop?
+> Compare GPT-5.5 and Claude Opus 5. Is the difference in capability established?
 
-> Find me an open-source vector database with a permissive licence.
+> What has been measured for Claude Opus 5, and what is missing?
 
-## Judging one project — `get_project`
+> Has the price of GPT-5.5 changed?
+
+> List open-weight models that support tool calling.
+
+## Finding a tool for a job: `search_open_source_ai`
+
+> I do not know how to separate the vocals from a song. What should I use?
+
+> I want to build an AI workflow by connecting blocks on a canvas, without
+> writing code.
+
+> I need to run OCR on scanned invoices, locally.
+
+> Find me a vector database written in Rust.
+
+## Judging one project: `get_project`
 
 > Is Ollama actively maintained? How many stars has it gained this week?
 
 > Give me the full record for open-webui/open-webui: licence, language, health.
 
-> What are the recent releases of langflow?
+## Connecting a service: `find_mcp_server`
 
-## Replacing a paid product — `find_alternatives`
+> Is there an MCP server for our Slack channels?
 
-> What are the open-source alternatives to Notion?
+> Which MCP server should I use to query my Postgres database?
+
+## Replacing a product: `find_alternatives`
+
+> What can replace Notion, and under which licence?
 
 > I want to stop paying for GitHub Copilot. What can I self-host instead?
 
-> Open-source alternatives to Zapier, with their licences.
+## Seeing what is moving: `trending_projects`
 
-## Choosing a model on price — `list_models`
+> What is moving in AI this week?
 
-> Which models give me at least a 200k context window for under $1 per million
-> output tokens?
-
-> List the models with a free tier that support tool calling.
-
-> What does DeepSeek charge per million tokens, input and output?
-
-## Seeing what is moving — `trending_projects`
-
-> What open-source AI projects are accelerating right now?
-
-> Show me well-maintained projects that are still little known.
-
-> Which projects have the best maintenance health scores?
+> Show me projects that are growing but still little known.
 
 ## Combining tools
 
-The useful answers usually chain two calls:
+> Find what can replace Midjourney, then tell me which one is the best maintained.
 
-> Find open-source alternatives to Midjourney, then tell me which one is the
-> best maintained.
-
-> Which cheap model has a big context window — and is there an open-source
-> project that can serve it locally?
+> Which cheap model has a large context window, and what can serve it locally?

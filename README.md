@@ -1,94 +1,105 @@
 # olud.ai MCP server
 
-Give your AI assistant a live catalogue of open-source AI.
+**The AI hub, inside your AI assistant.**
 
-`olud.ai` tracks 12,290 open-source AI projects and 424 AI models with their
-prices. This MCP server puts that catalogue inside Claude, ChatGPT, Cursor,
-VS Code and any other MCP client, so the assistant can answer from measured
-data instead of from memory.
+olud.ai follows 340+ AI models, proprietary and open-weight, with their prices
+and measured capability; 11,000+ AI projects and tools, with a health score;
+1,100+ repositories that provide an MCP server; and what is trending. This
+server puts all of it inside Claude, ChatGPT, Cursor, VS Code and any other MCP
+client, so the assistant answers from measured data instead of from memory.
 
-**Endpoint:** `https://olud.ai/mcp.php` — remote, Streamable HTTP, no install,
-no API key required to start.
+**Endpoint:** `https://olud.ai/mcp.php` (remote, Streamable HTTP). Nothing to
+install, no account needed to start.
 
 ```bash
 claude mcp add --transport http olud https://olud.ai/mcp.php
 ```
 
-## What it is good at
+## What to ask it
 
-- *"What are the open-source alternatives to Notion?"*
-- *"Which AI model gives me a 200k context window for under $1 per million output tokens?"*
-- *"Is LibreChat actively maintained, and what licence is it under?"*
-- *"What open-source AI projects are accelerating this week?"*
-
-The assistant gets stars, forks, licence, language, a maintenance health score,
-recent releases, star growth over the last day and week, model prices per
-million tokens, context windows and tool-calling support — each with the page
-on olud.ai to cite.
+- *"Which is the most capable model with a 200k context window for under $1 per million output tokens?"*
+- *"Compare GPT-5.5 and Claude Opus 5: is the difference in capability established?"*
+- *"I need to separate the vocals from a song. What should I use?"*
+- *"Is there an MCP server for our Slack channels?"*
+- *"What can replace Notion, and under which licence?"*
+- *"Is Ollama actively maintained?"*
+- *"What is moving in AI this week?"*
 
 ## Tools
 
+Nine tools, all read-only.
+
+**Models**
+
 | Tool | What it does |
 |---|---|
-| `search_open_source_ai` | Search 12,290 open-source AI projects by name, topic or what they do ("OCR", "text to speech", "vector database", "local LLM runner"). Returns stars, licence, language, a health score and the project page on olud.ai |
-| `get_project` | Full record for a single project: stars, forks, language, licence, topics, health score with its breakdown, stars gained over the last day and week, and recent releases |
-| `find_alternatives` | Given a commercial product (Midjourney, GitHub Copilot, Notion, Zapier, ChatGPT…), return the open-source alternatives we track, with their licence and repository |
-| `list_models` | Catalogue of AI models with context window, price per million tokens (input and output), provider, modality and tool-calling support |
-| `trending_projects` | Projects currently accelerating |
+| `list_models` | Pick a model by price, context window, input type, tool calling, open weights or measured capability |
+| `compare_models` | Two to five models side by side, saying when a capability difference is not statistically established |
+| `model_benchmarks` | Every capability measurement we hold for a model, with confidence intervals, and which ones are missing |
+| `price_history` | How a model's price moved, from our own daily collection |
 
-Full reference with every parameter: [docs/tools.md](docs/tools.md).
+**Projects and tools**
+
+| Tool | What it does |
+|---|---|
+| `search_open_source_ai` | Describe a need in plain words and get the AI software that fits, among projects published on GitHub |
+| `get_project` | One repository in depth: stars, licence, releases, downloads where known, and its health score in four parts |
+| `find_alternatives` | What can replace a commercial product, with a warning when a licence is not open source |
+| `trending_projects` | What gained the most stars this week, what is emerging, what is best maintained |
+
+**MCP servers**
+
+| Tool | What it does |
+|---|---|
+| `find_mcp_server` | Find an MCP server by what it connects to, and whether it is still alive |
+
+In clients that support MCP Apps, `list_models`, `compare_models` and
+`get_project` also open an interactive panel.
+
+Every parameter: [docs/tools.md](docs/tools.md). More questions to try:
+[examples/prompts.md](examples/prompts.md).
 
 ## Install
 
 | Client | How |
 |---|---|
 | Claude Code | `claude mcp add --transport http olud https://olud.ai/mcp.php` |
-| Claude Desktop | Settings -> Connectors -> Add custom connector -> paste the URL |
-| Cursor, VS Code, Windsurf, Zed | see [docs/install.md](docs/install.md) |
-| Anything else | POST JSON-RPC 2.0 to the endpoint — [examples/raw-jsonrpc.md](examples/raw-jsonrpc.md) |
+| Claude (web and desktop) | Add a custom connector and paste the endpoint |
+| Cursor, VS Code, Windsurf, Zed, Cline | see [docs/install.md](docs/install.md) |
+| Anything else | POST JSON-RPC 2.0 to the endpoint: [examples/raw-jsonrpc.md](examples/raw-jsonrpc.md) |
 
 ## Limits
 
-Usable without an account. Anonymous calls share one daily allowance per IP
-address; a free key gives you an allowance counted for you alone and doubles
-the results per call.
-
-| Plan | Calls per day | Results per call |
+| Access | Calls per day | Results per call |
 |---|---|---|
-| No key (anonymous) | 500, shared per IP | 5 |
-| Free key | 200 | 10 |
-| Dev | 2,000 | 25 |
-| Pro | 20,000 | 50 |
-| Org | 200,000 | 100 |
+| No account | 500, shared per IP address | 5 |
+| Signed in from your client (OAuth) | 1,000 | 10 |
 
-Only real tool calls count. `initialize`, `ping` and `tools/list` are free and
-are never counted against the quota — restarting your editor costs nothing.
-Quotas reset at 00:00 UTC. Details: [docs/limits.md](docs/limits.md).
+`initialize`, `ping` and `tools/list` are never counted. Quotas reset at 00:00
+UTC. API keys and the other allowances: [docs/limits.md](docs/limits.md).
+
+## Where the data comes from
+
+Health scores, trends and price history are computed by olud.ai. The facts
+behind them come from GitHub, Hugging Face, OpenRouter, PyPI, npm and Docker
+Hub; capability measurements come from Epoch AI and LMArena. The catalogue is
+rebuilt every day.
+
+When a measurement is missing, the server says so instead of guessing.
+
+Projects come with their olud.ai page, so people can check the numbers. Citing
+it is appreciated.
 
 ## What this repository contains
 
-Documentation, install recipes, client configuration and usage examples.
+Documentation, client configuration and examples. The server runs on olud.ai
+and its source is not published here.
 
-The server itself runs on olud.ai and its source is not published here: it is
-tied to our data pipeline, our ranking algorithms and our billing. This
-repository is the integration surface, not the engine.
-
-## Data and attribution
-
-Scores and indices are computed by olud.ai. Contextual facts come from public
-sources: GitHub, Hugging Face, OpenRouter, PyPI, npm, Docker Hub. The catalogue
-is refreshed daily.
-
-Every result carries the olud.ai page for the project or model. Citing it is
-appreciated and lets people check the numbers.
-
-## Registry
-
-Published in the official MCP Registry as `ai.olud/olud`:
-<https://registry.modelcontextprotocol.io/v0/servers?search=olud>
+It is listed in the official MCP Registry as `ai.olud/olud`:
+<https://registry.modelcontextprotocol.io/v0/servers?search=ai.olud>
 
 ## Licence
 
-The documentation and examples in this repository are MIT licensed — see
-[LICENSE](LICENSE). The olud.ai service itself is governed by its own terms:
+The documentation and examples in this repository are MIT licensed, see
+[LICENSE](LICENSE). The olud.ai service has its own terms:
 <https://olud.ai/terms.html>
