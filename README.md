@@ -103,3 +103,5 @@ It is listed in the official MCP Registry as `ai.olud/olud`:
 The documentation and examples in this repository are MIT licensed, see
 [LICENSE](LICENSE). The olud.ai service has its own terms:
 <https://olud.ai/terms.html>
+
+[![MCP Badge](https://lobehub.com/badge/mcp/dijodoji-olud-mcp)](https://lobehub.com/mcp/dijodoji-olud-mcp)
